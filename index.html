@@ -2003,6 +2003,17 @@ displayFoods();
 displayCart();
 
 </script>
-
+<script>
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest("button");
+  if (!btn || btn.innerText.trim() !== "Book My Table") return;
+  var box = btn.closest("form") || btn.parentElement;
+  var msg = "New Table Booking - Foodie\n";
+  box.querySelectorAll("input, select, textarea").forEach(function (el) {
+    if (el.value) msg += (el.placeholder || el.name || "Detail") + ": " + el.value + "\n";
+  });
+  window.open("https://wa.me/917004344153?text=" + encodeURIComponent(msg));
+});
+</script>
 </body>
 </html>
